@@ -36,3 +36,20 @@
 
 - React 19 `set-state-in-effect` rule: triggering loading/error resets synchronously inside submit/click event handlers rather than at the top of `useEffect` to avoid cascading renders.
 - Implementing class-based `ErrorBoundary` recovery by pairing `handleReset` with parent state reset (`onReset`).
+
+## Session 3 — Unit & Integration Tests
+
+### What Was Done
+
+- Added unit tests for pure location list helpers (`src/utils/locations.test.ts`) covering duplicate prevention, item removal, status transitions (`loading` → `success` / `error`), and state normalization.
+- Added unit tests for the `useLocalStorage` custom hook (`src/hooks/useLocalStorage.test.ts`) using `renderHook`, verifying initial reads, persistence updates, corrupted JSON fallback, and migration handling.
+- Replaced the starter smoke test in `src/App.test.tsx` with user-behavior integration tests covering initial weather loading, city search, unit switching (`°C`/`°F`), error handling, saved locations lifecycle (save/refetch/remove), and `ErrorBoundary` fallback/recovery.
+- Reached 91.01% statement coverage (exceeding the 80% threshold) with zero linter warnings or errors.
+
+### Decisions
+
+- **Test mocking and lint compliance:** Mocked `globalThis.fetch` via `vi.spyOn` returning `Promise.resolve(new Response(...))` to keep tests deterministic without real network calls, and added Unicode flags (`u`) to regular expressions to satisfy strict Oxlint rules (`require-unicode-regexp`, `require-await`).
+
+### Concepts Learned
+
+- Testing custom hooks in isolation with `renderHook` and `act`, and structuring React Testing Library queries around accessible roles and labels (`getByRole`, `getByLabelText`, `findByText`) rather than implementation details.
