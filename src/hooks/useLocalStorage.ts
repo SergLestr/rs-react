@@ -1,7 +1,11 @@
 import { useState, useCallback } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 
-export function useLocalStorage<T>(key: string, initialValue: T): [T, Dispatch<SetStateAction<T>>] {
+export function useLocalStorage<T>(
+  key: string,
+  initialValue: T,
+  migrate?: (value: T) => T,
+): [T, Dispatch<SetStateAction<T>>] {
   const [storedValue, setStoredValue] = useState<T>(() => {
     if (typeof window === 'undefined') {
       return initialValue;
@@ -9,7 +13,9 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, Dispatch<S
 
     try {
       const rawItem = window.localStorage.getItem(key);
-      return rawItem === null ? initialValue : (JSON.parse(rawItem) as T);
+      if (rawItem === null) return initialValue;
+      const parsed = JSON.parse(rawItem) as T;
+      return migrate ? migrate(parsed) : parsed;
     } catch (error) {
       console.warn(`Ошибка чтения из localStorage по ключу "${key}":`, error);
       return initialValue;

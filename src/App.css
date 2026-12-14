@@ -1,0 +1,62 @@
+.app {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.card {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.card-header,
+.card-footer,
+.saved-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.temp {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.saved-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.saved-item {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.crash-btn {
+  margin-top: 2rem;
+  font-size: 0.85rem;
+}

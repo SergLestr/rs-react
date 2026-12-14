@@ -18,3 +18,21 @@
 - **Custom Hooks vs Inline `useEffect`:** Kept data-fetching `useEffect` inline inside the component (delegating raw HTTP requests and response mapping to a separate API module) rather than creating a custom `useWeather` hook, since the search flow is localized and straightforward. Extracted `useLocalStorage` into a dedicated custom hook as required for reusable persistence across reloads (`docs/hooks.md`).
 
 - **Test Strategy (User-Visible Behavior vs Implementation Details):** Component tests with React Testing Library will simulate real user flows (typing a city name, switching metric/imperial units, submitting the search, saving/removing/refetching locations, and triggering the Error Boundary) and assert visible DOM outcomes (loading states, rendered weather data, error messages) rather than internal state or component methods. Pure state-update helpers, API mappers, and the `useLocalStorage` hook (via `renderHook`) will be unit-tested directly by input/output with mocked network calls (`docs/testing.md`).
+
+## Session 2 — UI Components, Data Fetching Effects & Error Boundary
+
+### What Was Done
+
+- Built `SearchBar` (controlled city input + `metric`/`imperial` units selector), `WeatherCard` (current weather display with Celsius-to-Fahrenheit conversion and save action), and `SavedLocations` (saved cities list with per-item `units`, individual refetch, and removal).
+- Implemented `ErrorBoundary` (class component with `getDerivedStateFromError`, `componentDidCatch`, reset callback, and `BuggyTrigger` test button).
+- Connected Open-Meteo geocoding and forecast requests in `App.tsx` via `useEffect` with `AbortController` cleanup, keeping state updates event-driven to satisfy React 19 compiler rules (`set-state-in-effect`).
+
+### Decisions
+
+- **Unit storage and display:** Fetched and stored temperatures consistently in Celsius (`tempC`) and converted to Fahrenheit on the client when `units === 'imperial'`, preserving per-location units without extra network calls.
+- **Effect isolation:** Extracted `useCityForecast` and `useSavedLocationsRefetch` helpers in `App.tsx` so network lifecycle effects remain clean, abortable on unmount/re-search, and within linter complexity limits.
+
+### Concepts Learned
+
+- React 19 `set-state-in-effect` rule: triggering loading/error resets synchronously inside submit/click event handlers rather than at the top of `useEffect` to avoid cascading renders.
+- Implementing class-based `ErrorBoundary` recovery by pairing `handleReset` with parent state reset (`onReset`).
