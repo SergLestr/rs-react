@@ -45,3 +45,14 @@
 ### Concepts Learned
 
 - Synchronizing React component state with URL search params (`useSearchParams`) and nested `<Outlet />` routes while avoiding cascading renders.
+
+## Session 3 — Playwright E2E Tests
+
+### What Was Done
+
+- Added Playwright end-to-end specs in `e2e/catalog.spec.ts` covering URL pagination and reload persistence, URL-synced search with browser back navigation, opening and closing character details in the nested `<Outlet />`, `/about` navigation, and 404 fallback handling.
+- Intercepted `**/api/character**` network requests via `page.route` for deterministic offline test execution.
+
+### Decisions
+
+- **Local browser channel:** Configured `channel: process.env.CI ? undefined : 'chrome'` in `playwright.config.ts` to run E2E tests against the locally installed Google Chrome while keeping standard Chromium in GitHub Actions CI.
