@@ -16,3 +16,15 @@
 ### Concepts Learned
 
 - Client-side SPA routing with nested layouts (`<Outlet />`), dynamic route parameters (`useParams`), and URL-driven state synchronization (`useSearchParams`).
+
+## Session 2 — Layout, Pages, URL Pagination & Master-Detail Outlet
+
+### What Was Done
+
+- Created shared `Layout` with `NavLink` navigation and `<Outlet />`, plus `AboutPage` and `NotFoundPage` (404).
+- Implemented `CharactersPage` with URL-synced pagination (`?page=1` default), URL-synced search (`?page=1&search=...` resetting page to 1), and nested `<Outlet />` for `CharacterDetail`.
+- Built `CharacterDetail` using keyed remounting (`key={id}`) and `AbortController` cleanup to fetch and display character details without cascading renders.
+
+### Decisions
+
+- **Controlled URL sync without effect loops:** Used `key={search}` with `defaultValue` on the search input and `key={id}` on `CharacterDetailContent` so browser back/forward navigation and route parameter changes reset local UI cleanly without calling `setState` inside `useEffect`.
