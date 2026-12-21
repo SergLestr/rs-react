@@ -28,3 +28,20 @@
 ### Decisions
 
 - **Controlled URL sync without effect loops:** Used `key={search}` with `defaultValue` on the search input and `key={id}` on `CharacterDetailContent` so browser back/forward navigation and route parameter changes reset local UI cleanly without calling `setState` inside `useEffect`.
+
+## Session 2 — Layout, Pages, URL Sync & Unit Tests
+
+### What Was Done
+
+- Built `Layout` (`NavLink` header + `<Outlet />`), `AboutPage`, and `NotFoundPage` (404).
+- Implemented `CharactersPage` with URL-synced pagination (`?page=1` default), URL-synced search (`?page=1&search=...` resetting page to 1), and nested `<Outlet />` rendering `CharacterDetail` with `AbortController` cleanup.
+- Added unit tests for the API client (`src/api/rickAndMorty.test.ts`) and integration tests for routing, pagination, search, master-detail, and 404 flows (`src/App.test.tsx`), reaching 87.36% statement coverage with zero linter warnings.
+
+### Decisions
+
+- **Stateless URL synchronization:** Used `key={search}` with `defaultValue` on the search input and `key={id}` on `CharacterDetailContent` so browser history navigation and route parameter changes reset local state cleanly without calling `setState` inside `useEffect`.
+- **Modular test helpers:** Extracted each integration user flow into a standalone helper function in `src/App.test.tsx` to keep test blocks concise and compliant with Oxlint's `max-lines-per-function` rule.
+
+### Concepts Learned
+
+- Synchronizing React component state with URL search params (`useSearchParams`) and nested `<Outlet />` routes while avoiding cascading renders.
