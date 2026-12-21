@@ -8,8 +8,8 @@ export function AboutPage() {
       </p>
       <p>
         Автор: студент курса React в{' '}
-        <a href="https://rs.school" target="_blank" rel="noreferrer">
-          RS School
+        <a href="https://rs.school/courses/reactjs" target="_blank" rel="noreferrer">
+          RS School React
         </a>
         .
       </p>
