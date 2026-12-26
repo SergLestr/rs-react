@@ -15,6 +15,7 @@ const EMPTY_CHARACTERS_RESPONSE: CharactersResponse = {
 export async function fetchCharacters(
   page: number,
   search: string,
+  /*status = '',*/
   signal?: AbortSignal,
 ): Promise<CharactersResponse> {
   const url = new URL(BASE_URL);
@@ -24,6 +25,12 @@ export async function fetchCharacters(
   if (trimmedSearch) {
     url.searchParams.set('name', trimmedSearch);
   }
+
+  /*
+  if (status) {
+    url.searchParams.set('status', status);
+  }
+  */
 
   const response = await fetch(url.toString(), { signal });
 

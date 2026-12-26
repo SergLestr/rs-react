@@ -16,6 +16,7 @@ function useCharactersCatalog() {
   const [data, setData] = useState<CharactersResponse | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  /*const status = searchParams.get('status') ?? '';*/
 
   useEffect(() => {
     if (rawPage !== String(page)) {
@@ -27,7 +28,8 @@ function useCharactersCatalog() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetchCharacters(page, search, controller.signal)
+    //setIsLoading(true);
+    fetchCharacters(page, search, /*status = '',*/ controller.signal)
       .then((res) => {
         setData(res);
         setError(null);
@@ -40,16 +42,37 @@ function useCharactersCatalog() {
         if (!controller.signal.aborted) setIsLoading(false);
       });
     return () => controller.abort();
-  }, [page, search]);
+  }, [page, search /*status*/]);
 
   const updateParams = (nextPage: number, nextSearch: string) => {
     const next = new URLSearchParams(searchParams);
     next.set('page', String(nextPage));
     if (nextSearch.trim()) next.set('search', nextSearch.trim());
     else next.delete('search');
+
+    if (next.toString() === searchParams.toString()) return;
+
     setIsLoading(true);
     setSearchParams(next);
   };
+
+  /*bug dooble search click
+
+  const updateParams = (nextPage: number, nextSearch: string) => {
+  const trimmedSearch = nextSearch.trim();
+  if (nextPage === page && trimmedSearch === search) {
+    return;
+  }
+
+  const next = new URLSearchParams(searchParams);
+  next.set('page', String(nextPage));
+  if (trimmedSearch) next.set('search', trimmedSearch);
+  else next.delete('search');
+  setIsLoading(true);
+  setSearchParams(next);
+};
+
+  */
 
   return { queryStr: searchParams.toString(), page, search, data, isLoading, error, updateParams };
 }
@@ -92,6 +115,17 @@ export function CharactersPage() {
       <section className="catalog-list">
         <form onSubmit={handleSubmit} className="search-form">
           <input key={search} name="search" defaultValue={search} placeholder="Имя персонажа..." />
+          {/*
+          <select
+            value={status}
+            onChange={(e) => updateParams(1, search, e.target.value)}
+            aria-label="Статус персонажа">
+            <option value="">Все статусы</option>
+            <option value="alive">Alive</option>
+            <option value="dead">Dead</option>
+            <option value="unknown">Unknown</option>
+          </select>
+          */}
           <button type="submit">Найти</button>
         </form>
         {isLoading && <p>Загрузка списка...</p>}
@@ -106,11 +140,14 @@ export function CharactersPage() {
           ))}
         </div>
         {showResults && data && (
-          <Pagination
-            page={page}
-            info={data.info}
-            onPageChange={(next) => updateParams(next, search)}
-          />
+          <>
+            <Pagination
+              page={page}
+              info={data.info}
+              onPageChange={(next) => updateParams(next, search)}
+            />
+            {/* <Pagination page={page} info={data.info} onPageChange={(next) => updateParams(next, search, status)} /> */}
+          </>
         )}
       </section>
       <Outlet />

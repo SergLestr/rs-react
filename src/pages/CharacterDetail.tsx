@@ -9,6 +9,8 @@ function CharacterDetailContent({ id }: { id: string }) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  /* const navigate = useNavigate(); */
+
   useEffect(() => {
     const controller = new AbortController();
     fetchCharacterById(id, controller.signal)
@@ -24,6 +26,19 @@ function CharacterDetailContent({ id }: { id: string }) {
   }, [id]);
 
   const closeUrl = `/characters?${searchParams.toString()}`;
+
+  /*
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        navigate(closeUrl);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [navigate, closeUrl]);
+  */
 
   if (isLoading) return <aside className="detail-panel">Загрузка карточки...</aside>;
   if (error || !character) {
