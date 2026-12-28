@@ -17,3 +17,11 @@
 ### Concepts Learned
 
 - Architectural trade-offs between React Context (broad, low-frequency UI state without selector granularity) and external stores like Zustand (high-frequency state with fine-grained selector subscriptions).
+
+## Session 2 — Store, Theme Context & Shop UI
+
+### What Was Done
+
+- Implemented `useShopStore` (`src/store/useShopStore.ts`) with immutable cart actions (`addItem`, `removeItem`, `updateQuantity`, `clearCart`), pure selectors (`selectTotalCount`, `selectTotalPrice`), and `persist` middleware saving only `items` to `localStorage`.
+- Added `ThemeContext` (`src/context/ThemeContext.tsx`) syncing `light`/`dark` state to `document.documentElement.dataset.theme` and `localStorage`.
+- Built `Layout` (navigation + theme switcher + persistent `CartFlyout` summary), `ProductCard` (granular per-product quantity selector), `CatalogPage`, and `CartPage`.
