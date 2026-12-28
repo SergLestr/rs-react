@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "title": "Рюкзак городского разработчика",
+    "price": 79.99,
+    "description": "Водонепроницаемый рюкзак с защищённым отсеком для ноутбука до 16 дюймов.",
+    "category": "Аксессуары",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'><rect width='300' height='220' fill='%233b82f6'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'>Backpack 16\"</text></svg>"
+  },
+  {
+    "id": 2,
+    "title": "Механическая клавиатура 75%",
+    "price": 129.5,
+    "description": "Компактная беспроводная клавиатура с тактильными переключателями и подсветкой.",
+    "category": "Периферия",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'><rect width='300' height='220' fill='%236366f1'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'>Keyboard 75%</text></svg>"
+  },
+  {
+    "id": 3,
+    "title": "Эргономичная вертикальная мышь",
+    "price": 54.0,
+    "description": "Снижает нагрузку на запястье при длительной работе за компьютером.",
+    "category": "Периферия",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'><rect width='300' height='220' fill='%230ea5e9'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'>Vertical Mouse</text></svg>"
+  },
+  {
+    "id": 4,
+    "title": "USB-C хаб 7-в-1",
+    "price": 45.0,
+    "description": "Алюминиевый адаптер с HDMI 4K, кардридером, тремя USB 3.0 и сквозной зарядкой 100W.",
+    "category": "Аксессуары",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'><rect width='300' height='220' fill='%2310b981'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'>USB-C Hub</text></svg>"
+  },
+  {
+    "id": 5,
+    "title": "Наушники с шумоподавлением",
+    "price": 189.0,
+    "description": "Полноразмерные наушники с активным ANC и автономностью до 35 часов.",
+    "category": "Аудио",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'><rect width='300' height='220' fill='%238b5cf6'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'>ANC Headphones</text></svg>"
+  },
+  {
+    "id": 6,
+    "title": "Подставка для ноутбука",
+    "price": 34.99,
+    "description": "Складная алюминиевая подставка с регулировкой угла наклона для правильной осанки.",
+    "category": "Рабочее место",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'><rect width='300' height='220' fill='%23f59e0b'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'>Laptop Stand</text></svg>"
+  },
+  {
+    "id": 7,
+    "title": "Термокружка из нержавеющей стали",
+    "price": 24.5,
+    "description": "Сохраняет кофе горячим до 6 часов, герметичная крышка с защитой от проливания.",
+    "category": "Лайфстайл",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'><rect width='300' height='220' fill='%23ef4444'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'>Thermo Mug</text></svg>"
+  },
+  {
+    "id": 8,
+    "title": "Настольная лампа на монитор",
+    "price": 49.0,
+    "description": "Асимметричный свет без бликов на экране с плавной регулировкой цветовой температуры.",
+    "category": "Рабочее место",
+    "image": "data:image/svg+xml;utf8,<svg xmlns='http://w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'><rect width='300' height='220' fill='%2314b8a6'/><text x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'>Monitor Light</text></svg>"
+  }
+]
