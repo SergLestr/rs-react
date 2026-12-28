@@ -10,7 +10,7 @@
 ### Decisions
 
 - **State library (`Zustand` vs `Redux Toolkit`):** Chose `Zustand` for its low-boilerplate hook API (no root `<Provider>` wrapper needed), built-in `persist` middleware for `localStorage`, and selector-based subscriptions (`useShopStore((s) => ...)`). It also pairs cleanly with `TanStack Query` in Task 4.
-- **Data source & store shape:** Chose local `src/data/products.json` with embedded base64 SVG previews for deterministic offline rendering and tests, and an immutable `items: CartItem[]` array in the store wrapped with Zustand's `persist` middleware (`partialize` saving only cart items to `localStorage`).
+- **Data source & store shape:** Chose local `src/data/products.json` with URL-encoded inline SVG previews for deterministic offline rendering and tests, and an immutable `items: CartItem[]` array in the store wrapped with Zustand's `persist` middleware (`partialize` saving only cart items to `localStorage`).
 - **Context vs Store rationale (Feature 6):** Placed the light/dark theme in React `Context` because theme changes infrequently and affects the entire app shell, whereas React Context lacks selective subscriptions (every consumer re-renders on any value change). Placed the shopping cart in `Zustand` because item quantities change frequently and selective selectors prevent unrelated product cards from re-rendering.
 - **E2E strategy:** Chose direct inline Playwright tests in `e2e/` covering adding items, changing quantities, cart persistence across route navigation and reloads, and theme toggling.
 - **AI-assistant usage:** Used an AI assistant to compare state-management patterns, generate initial test scaffolding, and troubleshoot Oxlint/GitHub Pages routing behavior; all code was manually reviewed, tested, and verified.
