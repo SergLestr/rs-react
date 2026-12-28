@@ -25,3 +25,25 @@
 - Implemented `useShopStore` (`src/store/useShopStore.ts`) with immutable cart actions (`addItem`, `removeItem`, `updateQuantity`, `clearCart`), pure selectors (`selectTotalCount`, `selectTotalPrice`), and `persist` middleware saving only `items` to `localStorage`.
 - Added `ThemeContext` (`src/context/ThemeContext.tsx`) syncing `light`/`dark` state to `document.documentElement.dataset.theme` and `localStorage`.
 - Built `Layout` (navigation + theme switcher + persistent `CartFlyout` summary), `ProductCard` (granular per-product quantity selector), `CatalogPage`, and `CartPage`.
+
+## Session 3 — Unit, Component & Playwright E2E Tests
+
+### What Was Done
+
+- Added unit tests for `useShopStore` (`src/store/useShopStore.test.ts`) verifying cart actions, pure selectors, zero-quantity removal, and `localStorage` persistence, plus component tests (`src/App.test.tsx`) reaching 96.29% statement coverage.
+- Replaced the starter E2E spec with `e2e/shop.spec.ts` covering adding products, updating quantities, cart persistence across `/cart` navigation and page reloads, and light/dark theme toggling.
+
+### Decisions
+
+- **Browser configuration:** Set `channel: process.env.CI ? undefined : 'chrome'` in `playwright.config.ts` to use the locally installed Google Chrome during development while keeping standard Chromium in GitHub Actions CI.
+
+## Session 3 — Unit, Component & Playwright E2E Tests
+
+### What Was Done
+
+- Added unit tests for `useShopStore` (`src/store/useShopStore.test.ts`) verifying cart actions, pure selectors, zero-quantity removal, and `localStorage` persistence, plus component tests (`src/App.test.tsx`) reaching 96.29% statement coverage.
+- Replaced the starter E2E spec with `e2e/shop.spec.ts` covering adding products, updating quantities, cart persistence across `/cart` navigation and page reloads, and light/dark theme toggling.
+
+### Decisions
+
+- **Browser configuration:** Set `channel: process.env.CI ? undefined : 'chrome'` in `playwright.config.ts` to use the locally installed Google Chrome during development while keeping standard Chromium in GitHub Actions CI.
