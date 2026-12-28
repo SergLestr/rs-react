@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "title": "Рюкзак городского разработчика",
+    "price": 79.99,
+    "description": "Водонепроницаемый рюкзак с защищённым отсеком для ноутбука до 16 дюймов.",
+    "category": "Аксессуары",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'%3E%3Crect width='300' height='220' fill='%233b82f6'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'%3EBackpack 16%3C/text%3E%3C/svg%3E"
+  },
+  {
+    "id": 2,
+    "title": "Механическая клавиатура 75%",
+    "price": 129.5,
+    "description": "Компактная беспроводная клавиатура с тактильными переключателями и подсветкой.",
+    "category": "Периферия",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'%3E%3Crect width='300' height='220' fill='%236366f1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'%3EKeyboard 75%%3C/text%3E%3C/svg%3E"
+  },
+  {
+    "id": 3,
+    "title": "Эргономичная вертикальная мышь",
+    "price": 54.0,
+    "description": "Снижает нагрузку на запястье при длительной работе за компьютером.",
+    "category": "Периферия",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'%3E%3Crect width='300' height='220' fill='%230ea5e9'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'%3EVertical Mouse%3C/text%3E%3C/svg%3E"
+  },
+  {
+    "id": 4,
+    "title": "USB-C хаб 7-в-1",
+    "price": 45.0,
+    "description": "Алюминиевый адаптер с HDMI 4K, кардридером, тремя USB 3.0 и сквозной зарядкой 100W.",
+    "category": "Аксессуары",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'%3E%3Crect width='300' height='220' fill='%2310b981'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'%3EUSB-C Hub%3C/text%3E%3C/svg%3E"
+  },
+  {
+    "id": 5,
+    "title": "Наушники с шумоподавлением",
+    "price": 189.0,
+    "description": "Полноразмерные наушники с активным ANC и автономностью до 35 часов.",
+    "category": "Аудио",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'%3E%3Crect width='300' height='220' fill='%238b5cf6'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'%3EANC Headphones%3C/text%3E%3C/svg%3E"
+  },
+  {
+    "id": 6,
+    "title": "Подставка для ноутбука",
+    "price": 34.99,
+    "description": "Складная алюминиевая подставка с регулировкой угла наклона для правильной осанки.",
+    "category": "Рабочее место",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'%3E%3Crect width='300' height='220' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'%3ELaptop Stand%3C/text%3E%3C/svg%3E"
+  },
+  {
+    "id": 7,
+    "title": "Термокружка из нержавеющей стали",
+    "price": 24.5,
+    "description": "Сохраняет кофе горячим до 6 часов, герметичная крышка с защитой от проливания.",
+    "category": "Лайфстайл",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'%3E%3Crect width='300' height='220' fill='%23ef4444'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'%3EThermo Mug%3C/text%3E%3C/svg%3E"
+  },
+  {
+    "id": 8,
+    "title": "Настольная лампа на монитор",
+    "price": 49.0,
+    "description": "Асимметричный свет без бликов на экране с плавной регулировкой цветовой температуры.",
+    "category": "Рабочее место",
+    "image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='220' viewBox='0 0 300 220'%3E%3Crect width='300' height='220' fill='%2314b8a6'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='22' fill='white'%3EMonitor Light%3C/text%3E%3C/svg%3E"
+  }
+]
